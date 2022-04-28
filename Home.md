@@ -1,1 +1,1 @@
-Welcome to the hcd-date-picker wiki!
+Welcome to the hcd-drag&drop wiki!
