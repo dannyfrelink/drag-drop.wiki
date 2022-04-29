@@ -111,6 +111,6 @@ Sleepfunctie ook toevoegen
 Edge detectie
 Z-index zetten op hulpteksten
 Goed idee
-- Alleen nog een doel toevoegen aan de sleepfunctie
+- Alleen nog een doel toevoegen aan de drag&drop
 - Al gedronken / nog proberen
 ```
