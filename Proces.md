@@ -1,4 +1,4 @@
-Week 1:
+## Week 1:
 
 Voor de eerste week vond ik het lastig om een begin te maken. Ik merkte dat het creëren van een design voor één persoon die je totaal niet kent, lastig is. Nu besloot ik om gewoon een simpel ontwerp te creëren waarbij ik mij vooral focuste op de functionaliteiten van de drag & drop. Hierbij had ik dus nog totaal geen concept bedacht en wachtte ik hiervoor eerst de test af.
 
@@ -25,5 +25,93 @@ Trein naar huis kort van tevoren
 - Moet maximaal een uur van tevoren
 ```
 
-Week 2:
+## Week 2:
 
+Met de bevindingen van week 1 had ik genoeg informatie om te gaan werken aan een fatsoenlijk product. Zoals ik al had aangegeven heb ik gewerkt aan een drag & drop en wil ik als thema's bier en boeken gebruiken. Voor mijn concept kan Marijn dus bierflesjes en boeken verplaatsen met gebruik van zijn toetsenbord. Ik besluit om eerst te gaan werken aan het weergeven van de thema's. Hiervoor maak ik 2 sections aan waarin ik de images zet.
+
+Vervolgens zorg ik ervoor dat je van thema kan wisselen door radio buttons te gebruiken. Echter merk ik dat je de pijltjes toetsen moet gebruiken om tussen de radio buttons te navigeren. Aangezien Marijn (bijna) geen gebruik maakt van de pijltjes toetsen, wil ik dit dus op een andere manier gaan doen. Ik besluit de radio buttons te verwijderen en de thema's te wisselen aan de hand van de klik op een bepaalde knop. Van de eerste test kan ik mij herinneren dat de spatiebalk een prettige knop was voor Marijn. Vandaar dat ik ervoor kies om met de spatiebalk de thema's om te wisselen.
+
+```js
+// On click 'spacebar'
+if (keyCode === 32) {
+    sections.forEach(section => {
+        section.classList.toggle('hidden');
+    });
+}
+```
+
+Zoals ik al zei, gebruikt Marijn niet vaak te pijltjes toetsen. Hiervoor maakt hij vaker gebruik van de H, J, K en L toetsen. Ik besluit dus om ervoor te zorgen dat hij de images kan verplaatsen met deze toetsen. Aangezien het een kleine moeite is, houd ik de functie om het met de pijltjes toetsen te doen ook gewoon in mijn concept. Wanneer er naar een volgende anchor wordt genavigeerd, zorg ik ervoor dat deze stopt met verplaatsen door de eventListener en de styling van de focus weer te verwijderen.
+
+```js
+anchors.forEach(anchor => {
+    anchor.addEventListener('focus', event => {
+        event.preventDefault();
+        anchors.forEach(a => {
+            a.classList.remove('dragged');
+            a.removeEventListener('keydown', moveKeys);
+        });
+        anchor.classList.add('dragged');
+        anchor.addEventListener('keydown', moveKeys);
+    });
+
+    const moveKeys = e => {
+        const keyCode = e.keyCode;
+        // On click 'H' or 'left arrow'
+        if (keyCode === 37 || keyCode === 72) {
+            anchor.style.left = parseInt(anchor.style.left) - 15 + "px";
+        }
+        // On click 'K' or 'top arrow'
+        else if (keyCode === 38 || keyCode === 75) {
+            anchor.style.top = parseInt(anchor.style.top) - 15 + "px";
+        }
+        // On click 'L' or 'right arrow'
+        else if (keyCode === 39 || keyCode === 76) {
+            anchor.style.left = parseInt(anchor.style.left) + 15 + "px";
+        }
+        // On click 'J' or 'bottom arrow'
+        else if (keyCode === 40 || keyCode === 74) {
+            anchor.style.top = parseInt(anchor.style.top) + 15 + "px";
+        }
+    }
+});
+```
+
+Verder maakt Marijn ook geen gebruik van de TAB toets. Voor nu kon hij telkens naar de volgende image navigeren door gebruik te maken van deze toets, maar dat wil ik dus gaan aanpassen. Het bouwen van de functionaliteiten van de TAB toets vond ik lastig om duidelijke uitleg bij te vinden. Met wat hulp van Daan (de student-assistent) kwamen wij op het idee om gebruik te maken van een javascript counter. Telkens als er op een knop wordt geklikt, gaat de counter 1 omhoog en wordt de focus dus verplaatst naar het volgende item. Om door te kunnen blijven loopen door de items, reset ik de waarde van de counter als het boven de waarde komt van het aantal items. Aangezien je met `SHIFT + TAB` voorheen naar vorige items kon navigeren, en ik deze functionaliteit dus niet meer heb, besluit ik om een andere knop te gebruiken voor het terug navigeren. Ik gebruik voor terug navigeren de 'O' knop en voor verder navigeren de 'P' knop.
+
+```js
+// On click 'O'
+if (keyCode === 79) {
+    counterTab--;
+    if (counterTab < 0) {
+        counterTab = 14
+    }
+}
+// On click 'P'
+if (keyCode === 80) {
+    counterTab++;
+    if (counterTab === 15) {
+        counterTab = 0
+    }
+}
+// Add focus to next anchor
+if (counterThemeSelector % 2 === 1) {
+    arrayBookAnchors[counterTab].focus();
+} else {
+    arrayBeerAnchors[counterTab].focus();
+}
+```
+
+### Testen
+
+Uiteraard hadden we deze week wederom de mogelijkheid om te testen met Marijn. Hierbij wilde ik vooral testen wat hij vond van het idee, maar ook of hij nog functionaliteiten miste in mijn concept. Eigenlijk kwam hij door te testen al gauw genoeg met een aantal punten waar ik nog aandacht aan kon besteden. Dit heb ik hieronder allemaal op een rijtje gezet. Ook had ik nog gevraagd naar of hij de knoppen die ik had gekozen, prettig ervaarde. Dit waren voor hem prima knoppen om te gebruiken, dus dit kan ik zo houden.
+
+```
+Alle biertjes al eens geprobeerd
+- Grapje
+Sleepfunctie ook toevoegen
+Edge detectie
+Z-index zetten op hulpteksten
+Goed idee
+- Alleen nog een doel toevoegen aan de sleepfunctie
+- Al gedronken / nog proberen
+```
