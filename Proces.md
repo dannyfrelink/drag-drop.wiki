@@ -187,3 +187,5 @@ const mouseMove = e => {
     }
 }
 ```
+
+Nu alle functionaliteiten af zijn, leek het mij handig om nog wat structuur aan mijn code te brengen. Voor nu heb ik al mijn Javascript in één groot bestand geschreven. Dit is erg onoverzichtelijk, dus ik kies ervoor om het op te splitsen in modules. Ik splits al mijn variabelen in één bestand en importeer deze waar nodig. Vervolgens verplaats ik de functies voor het verplaatsen van mijn images met keys en muis ook naar een aparte file, genaamd `move-functions.js`. Tot slot verplaats ik ook de overige controls van mijn project (O en P voor tab, spatie voor thema's) naar een apart bestand, genaamd `key-controls.js`.
