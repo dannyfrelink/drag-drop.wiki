@@ -189,3 +189,11 @@ const mouseMove = e => {
 ```
 
 Nu alle functionaliteiten af zijn, leek het mij handig om nog wat structuur aan mijn code te brengen. Voor nu heb ik al mijn Javascript in één groot bestand geschreven. Dit is erg onoverzichtelijk, dus ik kies ervoor om het op te splitsen in modules. Ik splits al mijn variabelen in één bestand en importeer deze waar nodig. Vervolgens verplaats ik de functies voor het verplaatsen van mijn images met keys en muis ook naar een aparte file, genaamd `move-functions.js`. Tot slot verplaats ik ook de overige controls van mijn project (O en P voor tab, spatie voor thema's) naar een apart bestand, genaamd `key-controls.js`.
+
+Nu is het alleen nog tijd om een doel aan de drag & drop toe te voegen. Voor nu kon Marijn de images alleen maar heen en weer verplaatsen. Hij had verder niet echt iets waar hij de images dan heen zou kunnen verplaatsen. Het lijkt mij leuk om te kunnen kijken wat voor boeken en biertjes Marijn leuk/lekker vindt. Hiervoor besluit ik een soort tijdlijn te maken met hierop waarderingen die passen bij het huidige thema. Bij het bier is dit dus op schaal van smaak en bij de boeken op hoe leuk het boek is.
+
+Aangezien Marijn misschien niet alle boeken of biertjes heeft gelezen/gedronken, lijkt het mij logisch dat er ook een manier moet zijn om deze uit de lijst te verwijderen. Na kort nadenken over welke knop het beste zou passen, bedacht ik mij dat een logische knop hiervoor misschien wel de backspace knop zou zijn. Ik voeg de code toe dat wanneer er op backspace wordt geklikt, de image uit de website wordt verwijderd. Hieronder is de code hiervoor te zien.
+
+```js
+
+```
