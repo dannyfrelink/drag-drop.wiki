@@ -114,3 +114,76 @@ Goed idee
 - Alleen nog een doel toevoegen aan de drag & drop
 - Al gedronken / nog proberen
 ```
+
+## Week 3:
+
+De laatste week is van start gegaan en daarom is het tijd om de puntjes op de i te zetten. Hiervoor is het eigenlijk zaak om alle gekregen feedback, van de testsessie van vorige week, toe te gaan passen. Ik begin hiervoor met de functionaliteiten, aangezien ik denk dat ik hier het meeste werk aan heb. Het makkelijkste van alle punten is het toevoegen van een `z-index` op mijn hulpteksten, zodat de images niet over de tekst heen bewegen. Vervolgens ben ik verder gegaan met de sleepfunctie toevoegen. Ik heb eerder al eens een tooltip gemaakt en hierbij dus de muis bewegingen moeten traceren. Hierdoor kon ik hier en daar een beetje spieken over hoe ik dit het beste zou kunnen doen. Hieronder is het uiteindelijke resultaat te vinden van de drag functie met muis.
+
+```js
+anchor.addEventListener('mousedown', () => {
+    anchor.addEventListener('mousemove', mouseMove);
+});
+anchor.addEventListener('mouseup', () => {
+    anchor.removeEventListener('mousemove', mouseMove);
+});
+
+const mouseMove = e => {
+    const xPosition = e.clientX;
+    const yPosition = e.clientY;
+    const maxWidth = window.innerWidth - 60;
+    const maxHeight = window.innerHeight - 220;
+
+    anchor.style.left = `${xPosition - 60}px`;
+    anchor.style.top = `${yPosition - 220}px`;
+}
+```
+
+Marijn had ook aangegeven dat hij nog edge detectie miste in mijn project. Edge detectie houdt in dat je ervoor zorgt dat de images niet uit het scherm kunnen verdwijnen, maar de rand als kader hebben. Hiervoor besloot ik een `if statement` te schrijven en deze in de functies te zetten voor muis en keyboard verplaatsing. Voor de muis functie kon ik de hele query voor de if statement samenvoegen. Helaas kon dit niet voor de keyboard functie. Hiervoor moest ik voor iedere individuele key een aparte if statement schrijven. Dit hield eigenlijk in dat ik de samengevoegde query in stukken moest hakken en ze per key moest meegeven. Hieronder zijn de vernieuwde functies te zien.
+
+```js
+const moveKeys = e => {
+    const keyCode = e.keyCode;
+    const xPosition = e.target.style.left.split('px')[0];
+    const yPosition = e.target.style.top.split('px')[0];
+    const maxWidth = window.innerWidth - 125;
+    const maxHeight = window.innerHeight - 450;
+
+    // On click 'H' or 'left arrow'
+    if (keyCode === 37 || keyCode === 72) {
+        if (xPosition > 10) {
+            anchor.style.left = parseInt(anchor.style.left) - 15 + "px";
+        }
+    }
+    // On click 'K' or 'top arrow'
+    else if (keyCode === 38 || keyCode === 75) {
+        if (yPosition > 5) {
+            anchor.style.top = parseInt(anchor.style.top) - 15 + "px";
+        }
+    }
+    // On click 'L' or 'right arrow'
+    else if (keyCode === 39 || keyCode === 76) {
+        if (xPosition < maxWidth) {
+            anchor.style.left = parseInt(anchor.style.left) + 15 + "px";
+        }
+    }
+    // On click 'J' or 'bottom arrow'
+    else if (keyCode === 40 || keyCode === 74) {
+        if (yPosition < maxHeight) {
+            anchor.style.top = parseInt(anchor.style.top) + 15 + "px";
+        }
+    }
+}
+
+const mouseMove = e => {
+    const xPosition = e.clientX;
+    const yPosition = e.clientY;
+    const maxWidth = window.innerWidth - 60;
+    const maxHeight = window.innerHeight - 220;
+    const edgeDetectionQuery = (xPosition < maxWidth && xPosition > 60) && (yPosition < window.innerHeight && yPosition < maxHeight && yPosition > 220)
+
+    if (edgeDetectionQuery) {
+        anchor.style.left = `${xPosition - 60}px`;
+        anchor.style.top = `${yPosition - 220}px`;
+    }
+}
+```
