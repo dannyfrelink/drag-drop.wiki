@@ -192,8 +192,96 @@ Nu alle functionaliteiten af zijn, leek het mij handig om nog wat structuur aan 
 
 Nu is het alleen nog tijd om een doel aan de drag & drop toe te voegen. Voor nu kon Marijn de images alleen maar heen en weer verplaatsen. Hij had verder niet echt iets waar hij de images dan heen zou kunnen verplaatsen. Het lijkt mij leuk om te kunnen kijken wat voor boeken en biertjes Marijn leuk/lekker vindt. Hiervoor besluit ik een soort tijdlijn te maken met hierop waarderingen die passen bij het huidige thema. Bij het bier is dit dus op schaal van smaak en bij de boeken op hoe leuk het boek is.
 
-Aangezien Marijn misschien niet alle boeken of biertjes heeft gelezen/gedronken, lijkt het mij logisch dat er ook een manier moet zijn om deze uit de lijst te verwijderen. Na kort nadenken over welke knop het beste zou passen, bedacht ik mij dat een logische knop hiervoor misschien wel de backspace knop zou zijn. Ik voeg de code toe dat wanneer er op backspace wordt geklikt, de image uit de website wordt verwijderd. Hieronder is de code hiervoor te zien.
+Doordat ik nu met een tijdlijn werk, is het kader voor het verplaatsen van de images ook anders geworden. Voorheen had ik ervoor gezorgd dat de images over het gehele scherm verplaatst konden worden. Nu wil ik ervoor gaan zorgen dat dit alleen binnen het kader van de tijdlijn kan gebeuren. Ook wil ik dat het niet meer over de teksten kan worden verplaatst die bovenin het scherm staan. Doordat ik twee thema's heb die allebei verschillende formaten van images hebben, was het wat lastiger om de juiste afmetingen voor de kaders te bepalen. Uiteindelijk vind ik een manier waarmee ik de grootte van de afbeelding kan gebruiken bij het kader en stel ik het nieuwe kader in.
 
 ```js
+const moveKeys = e => {
+    const keyCode = e.keyCode;
+    const xPosition = e.target.style.left.split('px')[0];
+    const yPosition = e.target.style.top.split('px')[0];
+    const maxWidth = window.innerWidth - e.target.clientWidth - 80;
+    const maxHeight = window.innerHeight - e.target.clientHeight - 130;
 
+    // On click 'H' or 'left arrow'
+    if (keyCode === 37 || keyCode === 72) {
+        if (xPosition > 80) {
+            anchor.style.left = parseInt(anchor.style.left) - 15 + "px";
+        }
+    }
+    // On click 'K' or 'top arrow'
+    else if (keyCode === 38 || keyCode === 75) {
+        if (yPosition > 180) {
+            anchor.style.top = parseInt(anchor.style.top) - 15 + "px";
+        }
+    }
+    // On click 'L' or 'right arrow'
+    else if (keyCode === 39 || keyCode === 76) {
+        if (xPosition < maxWidth) {
+            anchor.style.left = parseInt(anchor.style.left) + 15 + "px";
+        }
+    }
+    // On click 'J' or 'bottom arrow'
+    else if (keyCode === 40 || keyCode === 74) {
+        if (yPosition < maxHeight) {
+            anchor.style.top = parseInt(anchor.style.top) + 15 + "px";
+        }
+    }
+}
+
+const mouseMove = e => {
+    const xPosition = e.clientX;
+    const yPosition = e.clientY;
+    const minWidth = (e.target.clientWidth / 2) + 60;
+    const maxWidth = window.innerWidth - (e.target.clientWidth / 2) - 65;
+    const minHeight = (e.target.clientHeight / 2) + 170;
+    const maxHeight = window.innerHeight - (e.target.clientHeight / 2) - 110;
+
+    const edgeDetectionQuery = (xPosition < maxWidth && xPosition > minWidth) && (yPosition < maxHeight && yPosition > minHeight);
+
+    if (edgeDetectionQuery) {
+        anchor.style.left = `${xPosition - (e.target.clientWidth / 2)}px`;
+        anchor.style.top = `${yPosition - (e.target.clientHeight / 2)}px`;
+    }
+}
+```
+
+Aangezien Marijn misschien niet alle boeken of biertjes heeft gelezen/gedronken, lijkt het mij logisch dat er ook een manier moet zijn om deze uit de lijst te verwijderen. Na kort nadenken over welke knop het beste zou passen, bedacht ik mij dat een logische knop hiervoor misschien wel de backspace knop zou zijn. Ik voeg de code toe dat wanneer er op backspace wordt geklikt, de image uit de website wordt verwijderd. Afhankelijk van welk thema hij op dat moment heeft geselecteerd, wordt dan vervolgens het actieve element uit de array en de browser verwijderd. Hieronder is de code hiervoor te zien.
+
+```js
+// On click 'backspace' (remove element)
+if (keyCode === 8) {
+    if (counterThemeSelector % 2 === 1 && arrayBookAnchors.length > 0) {
+        arrayBookAnchors[counterTab].remove();
+        arrayBookAnchors.splice(counterTab, 1);
+        if (counterTab < 0) {
+            counterTab = arrayBookAnchors.length - 1
+        }
+        if (counterTab === arrayBookAnchors.length) {
+            counterTab = 0
+        }
+    }
+
+    else if (counterThemeSelector % 2 === 0 && arrayBeerAnchors.length > 0) {
+        arrayBeerAnchors[counterTab].remove();
+        arrayBeerAnchors.splice(counterTab, 1);
+
+        if (counterTab < 0) {
+            counterTab = arrayBeerAnchors.length - 1
+        }
+        if (counterTab === arrayBeerAnchors.length) {
+            counterTab = 0
+        }
+    }
+}
+```
+
+Wat mij ook opvalt aan mijn project, is dat wanneer ik op een afbeelding klik en ik vervolgens met mijn pijltjes wil verplaatsen, de focus niet naar de geklikte image is verplaatst. Dit komt doordat ik gebruik maak van een counter om zo telkens de focus naar het volgende element in mijn array te verplaatsen. Deze counter wordt alleen aangepast wanneer er met de 'O' en 'P' toets door de elementen heen getabt wordt. Ik moet er dus voor zorgen dat na een klik op de images, de counter wordt aangepast, zodat de focus op dat actieve element komt. Doordat ik gebruik heb gemaakt van tabindex op mijn elementen, kan ik dit gebruiken om de counter zodoende aan te passen. Hieronder is te zien hoe ik dat doe.
+
+```js
+// Change counterTab to active anchor after click
+anchors.forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+        counterTab = e.target.parentElement.tabIndex - 2;
+    });
+});
 ```
