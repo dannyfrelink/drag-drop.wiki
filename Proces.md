@@ -1,4 +1,4 @@
-## Week 1:
+## Week 1 (testen):
 
 Voor de eerste week vond ik het lastig om een begin te maken. Ik merkte dat het creëren van een design voor één persoon die je totaal niet kent, lastig is. Nu besloot ik om gewoon een simpel ontwerp te creëren waarbij ik mij vooral focuste op de functionaliteiten van de drag & drop. Hierbij had ik dus nog totaal geen concept bedacht en wachtte ik hiervoor eerst de test af.
 
@@ -105,7 +105,7 @@ if (counterThemeSelector % 2 === 1) {
 
 ![Prototype week 2](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/prototype-week2.png)
 
-### Testen:
+### Test 2:
 
 Uiteraard hadden we deze week wederom de mogelijkheid om te testen met Marijn. Hierbij wilde ik vooral testen wat hij vond van het idee, maar ook of hij nog functionaliteiten miste in mijn concept. Eigenlijk kwam hij door te testen al gauw genoeg met een aantal punten waar ik nog aandacht aan kon besteden. Dit heb ik hieronder allemaal op een rijtje gezet. Ook had ik nog gevraagd naar of hij de knoppen die ik had gekozen, prettig ervaarde. Dit waren voor hem prima knoppen om te gebruiken, dus dit kan ik zo houden.
 
