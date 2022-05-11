@@ -18,6 +18,16 @@ Om Marijn niet over het hele toetsenbord te laten verplaatsen, moest ik voor de 
 
 Doordat ik twee thema's heb, moet er ook een knop zijn om van thema te veranderen. Zoals ik al aangaf, is de spatiebalk voor hem een gemakkelijke knop om te gebruiken. Ook is deze lekker groot, dus makkelijk te klikken. Ik besloot dus om deze knop te gebruiken voor het veranderen van thema. Zo heb ik dus alle functionaliteiten voor Marijn naar de rechterkant van het toetsenbord verplaatst.
 
+## Ignore Conventions
+
+Hierbij ging ik kijken naar welke patronen er allemaal van toepassing zijn en of deze voor Marijn handig zijn of niet.
+
+* Zoals ik al zei, gebruikt Marijn zijn toetsenbord niet zoals de meeste dit doen. Bij de eerste test ging iedereen er vanuit dat hij door de website zou navigeren met gebruik van de TAB en pijltjestoetsen. Niets was minder waar en dit was dus een patroon die wij snel moesten negeren.
+
+### Toepassing
+
+Kijk voor toelichting bij toepassing voor het principe Study Situation.
+
 ## Prioritise Identity
 
 Bij dit principe draait het om het toevoegen van de identiteit van zowel Marijn als mijzelf in het design. Hiervoor heb ik gevraagd naar de interesses van Marijn en heb ik zijn gedrag goed bekeken.
@@ -33,16 +43,6 @@ Bij dit principe draait het om het toevoegen van de identiteit van zowel Marijn 
 Ondanks de weinige tijd kon Marijn toch nog een aantal hobby's bedenken. Het leek mij dus leuk om iets met deze hobby's te gaan doen, zodat het echt een ontwerp voor hem is. Ik besloot bier en boeken te gebruiken voor mijn ontwerp en hem de mogelijkheid te geven om van thema te kunnen wisselen.
 
 Aangezien Marijn wel van een grapje houdt, wilde ik mijn ontwerp ook niet te serieus maken. Ik wil Marijn bier en boeken laten schalen op een tijdlijn om zo te kijken welke hij het lekkerst/leukst vindt. Ik kies ervoor om de termen op de tijdlijn niet al te serieus te maken, maar dit een beetje speels te houden.
-
-## Ignore Conventions
-
-Hierbij ging ik kijken naar welke patronen er allemaal van toepassing zijn en of deze voor Marijn handig zijn of niet.
-
-* Zoals ik al zei, gebruikt Marijn zijn toetsenbord niet zoals de meeste dit doen. Bij de eerste test ging iedereen er vanuit dat hij door de website zou navigeren met gebruik van de TAB en pijltjestoetsen. Niets was minder waar en dit was dus een patroon die wij snel moesten negeren.
-
-### Toepassing
-
-Kijk voor toelichting bij toepassing voor het principe Study Situation.
 
 ## Add Nonsense
 
