@@ -101,7 +101,11 @@ if (counterThemeSelector % 2 === 1) {
 }
 ```
 
-### Testen
+### Huidig prototype:
+
+![Prototype week 2](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/prototype-week2.png)
+
+### Testen:
 
 Uiteraard hadden we deze week wederom de mogelijkheid om te testen met Marijn. Hierbij wilde ik vooral testen wat hij vond van het idee, maar ook of hij nog functionaliteiten miste in mijn concept. Eigenlijk kwam hij door te testen al gauw genoeg met een aantal punten waar ik nog aandacht aan kon besteden. Dit heb ik hieronder allemaal op een rijtje gezet. Ook had ik nog gevraagd naar of hij de knoppen die ik had gekozen, prettig ervaarde. Dit waren voor hem prima knoppen om te gebruiken, dus dit kan ik zo houden.
 
@@ -285,3 +289,8 @@ anchors.forEach(anchor => {
     });
 });
 ```
+
+### Laatste prototype
+
+![Eindproduct bier thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-beer.png)
+![Eindproduct boek thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-book.png)
