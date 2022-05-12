@@ -290,14 +290,16 @@ anchors.forEach(anchor => {
 });
 ```
 
-### Laatste prototype
+### Laatste prototype:
 
 ![Eindproduct bier thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-beer.png)
 ![Eindproduct boek thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-book.png)
 
-### Test 3
+### Test 3:
 
-## Reflectie
+Bij de laatste test was het eigenlijk alleen de bedoeling om het eindresultaat te testen. Ik liet Marijn gewoon z'n eigen gang gaan, om te kijken of hij alles zelfstandig begreep. Ik had alle controls omschreven, dus hij kon zich gemakkelijk door de hele website navigeren. Ook was ik benieuwd of er nog bugs in mijn website te vinden waren. Om één of andere reden bleek dat wanneer hij de biertjes verwijderde, ook de boeken van de website verwijderd werden. Na het testen ging ik meteen aan de slag om dit probleem op te lossen, maar nadat ik dit op mijn laptop testte, was er echter niks aan de hand. Ik had dus niet iets wat ik verder kon verbeteren.
+
+## Reflectie:
 
 Aan het begin van dit project wist ik niet zo goed wat ik ervan moest verwachten. Wij kregen de opdracht, maar het maken van een concept vond ik erg lastig, aangezien ik nog geen idee had wie Marijn was. Na het eerste testmoment kreeg ik hier een beter beeld van en kon ik dan ook een stuk makkelijker aan de slag. Ik heb geprobeerd om het prototype zo gemakkelijk mogelijk voor Marijn te maken en deze aan te laten sluiten op zijn interesses.
 
