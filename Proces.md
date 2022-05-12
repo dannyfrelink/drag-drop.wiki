@@ -294,3 +294,11 @@ anchors.forEach(anchor => {
 
 ![Eindproduct bier thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-beer.png)
 ![Eindproduct boek thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-book.png)
+
+## Reflectie
+
+Aan het begin van dit project wist ik niet zo goed wat ik ervan moest verwachten. Wij kregen de opdracht, maar het maken van een concept vond ik erg lastig, aangezien ik nog geen idee had wie Marijn was. Na het eerste testmoment kreeg ik hier een beter beeld van en kon ik dan ook een stuk makkelijker aan de slag. Ik heb geprobeerd om het prototype zo gemakkelijk mogelijk voor Marijn te maken en deze aan te laten sluiten op zijn interesses.
+
+Voor het tweede testmoment had ik zoveel mogelijk van de functionaliteiten afgemaakt, zodat ik goed kon testen hoe deze zouden bevallen. Veel van de functionaliteiten vielen goed in de smaak, maar Marijn kon uiteraard nog genoeg dingen vinden waar ik mee verder kon. Deze heb ik allemaal op een rijtje gezet en één voor één aangepast. Hierdoor kon ik met een volledig functionerend en afgerond prototype het laatste testmoment in. Het uiteindelijke prototype viel bij Marijn zeer goed in de smaak.
+
+Al met al kijk ik tevreden terug op dit project. Ik heb veel geleerd over de dingen waar je op moet letten bij Human Centered Design. Wat ik het meeste meeneem, is dat je er niet altijd vanuit kan gaan dat de gebruiker jouw website ook daadwerkelijk op die manier het prettigst gebruikt. Dat soort aannames zijn niet handig om te maken. Hiervoor kan je veel beter een goede test uitvoeren.
