@@ -295,6 +295,8 @@ anchors.forEach(anchor => {
 ![Eindproduct bier thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-beer.png)
 ![Eindproduct boek thema](https://github.com/dannyfrelink/drag-drop/blob/main/public/images/readme/final-product-book.png)
 
+### Test 3
+
 ## Reflectie
 
 Aan het begin van dit project wist ik niet zo goed wat ik ervan moest verwachten. Wij kregen de opdracht, maar het maken van een concept vond ik erg lastig, aangezien ik nog geen idee had wie Marijn was. Na het eerste testmoment kreeg ik hier een beter beeld van en kon ik dan ook een stuk makkelijker aan de slag. Ik heb geprobeerd om het prototype zo gemakkelijk mogelijk voor Marijn te maken en deze aan te laten sluiten op zijn interesses.
